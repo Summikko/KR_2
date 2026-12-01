@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#38271f">
+  <title>Предзаказ · Кафе «Пауза»</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data/menu.js" defer></script>
+<script src="order.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header class="mast"><div class="frame mast-inner">
+    <a class="brand" href="index.html" aria-label="Кафе Пауза — главная"><span class="mark" aria-hidden="true">Ⅱ</span>пауза<span class="dot">.</span></a>
+    <nav aria-label="Основное меню"><a href="index.html">Главная</a>
+<a href="catalog.html">Меню</a>
+<a href="form.html" aria-current="page">Предзаказ</a>
+<a href="student.html">Об авторе</a></nav>
+  </div></header>
+  <main class="frame" id="main"><div class="intro"><p class="eyebrow">Кафе «Пауза»</p><h1>Предзаказ</h1><p class="lead">Выбери позицию и количество. Сумма заказа появится в чеке.</p><nav class="anchors" aria-label="Разделы страницы"><a href="#order">Форма заказа</a><a href="#receipt">Твой чек</a></nav></div>
+    <div class="order-layout">
+      <section class="sheet" id="order">
+        <h2>Форма заказа</h2>
+        <form action="https://httpbin.org/get" method="get">
+          <label>Имя для заказа<input type="text" name="order_name" value="Гость" required maxlength="40" autocomplete="off"></label>
+          <label>Позиция в меню<select name="menu_item" required></select></label>
+          <label>Количество<input type="number" name="quantity" value="1" min="1" max="12" step="1" required></label>
+          <fieldset><legend>Где будешь пить кофе?</legend>
+            <label class="radio"><input type="radio" name="serving" value="В кафе" checked> В кафе</label>
+            <label class="radio"><input type="radio" name="serving" value="С собой"> С собой</label>
+          </fieldset>
+          <input type="hidden" name="total_rub" value="220">
+          <p class="note">Это учебная форма. После отправки HTTPBin покажет переданные поля в разделе <code>args</code>. Можно оставить имя «Гость».</p>
+          <button class="button" type="submit">Отправить предзаказ</button>
+        </form>
+      </section>
+      <aside class="receipt" id="receipt" aria-live="polite"><p class="eyebrow">Кафе «Пауза»</p><h2>Твой чек</h2>
+        <p id="receipt-item"></p><p id="receipt-count"></p><p id="receipt-serving"></p>
+        <div class="sum"><span>Итого</span><strong id="total"></strong></div>
+      </aside>
+    </div></main>
+  <footer><div class="frame foot"><span>Кафе «Пауза» · Учебный проект</span><a href="#top">К началу страницы ↑</a></div></footer>
+</body>
+</html>
