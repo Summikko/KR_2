@@ -4,7 +4,7 @@ const profile = {
     name: "Киселёв Никита Евгеньевич",
     role: "Студент 2 курса · Высшая школа бизнеса НИУ ВШЭ",
     email: "nekiselev@edu.hse.ru",
-    photo: null,
+    photo: "images/nikita.jpg",
     links: [
       {label: "Контрольная № 1 · GitHub", url: "https://github.com/Summikko/KR_1"},
       {label: "Контрольная № 2 · Сайт кафе", url: "index.html"}
